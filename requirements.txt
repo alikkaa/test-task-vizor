@@ -1,0 +1,11 @@
+fastapi==0.121.1
+uvicorn==0.38.0
+pydantic==2.12.4
+Jinja2==3.1.6
+pydantic-extra-types==2.10.6
+phonenumbers==9.0.18
+python-dotenv==1.2.1
+SQLAlchemy==2.0.44
+asyncpg==0.30.0
+redis==7.0.1
+rq==2.6.0

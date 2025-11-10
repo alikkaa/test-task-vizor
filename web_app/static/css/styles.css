@@ -1,0 +1,105 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; 
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: linear-gradient(to bottom, #fff4e6, #ffffff);
+    text-align: center;
+    line-height: 1.6;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1, h2 {
+    color: #ff6600;
+    margin-bottom: 15px;
+}
+
+p {
+    max-width: 600px;
+    margin: 0 auto 20px;
+    font-size: 1.1rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.hero {
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;       
+    justify-content: center;     
+    align-items: center;        
+}
+
+.order {
+    background: #fff7f0;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.order form {
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order input {
+    padding: 12px;
+    border: 2px solid #ffd1b3;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.order input:focus {
+    border-color: #ff6600;
+}
+
+.order button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.order button:hover {
+    background: #cc5200;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.success {
+    color: green;
+}
+
+.error {
+    color: red;
+}

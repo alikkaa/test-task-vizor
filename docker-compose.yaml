@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: test_task_app
+    env_file:
+      - .env
+    command: python3 main.py
+    ports:
+      - "8080:8080"
+    restart: always
+    depends_on:
+      - test_task_db
+      - redis
+
+  rq_worker:
+    build: .
+    env_file:
+      - .env
+    command: rq worker --url redis://redis:6379
+    restart: always
+    depends_on:
+      - redis
+      - test_task_db
+      - app
+
+  test_task_db:
+    image: postgres:15-alpine
+    container_name: test_task_db
+    env_file:
+      - .env
+    restart: always
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:7
+    container_name: test_task_pgadmin
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "8081:80"
+    depends_on:
+      - test_task_db
+
+  redis:
+    image: redis:7-alpine
+    container_name: test_task_redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
